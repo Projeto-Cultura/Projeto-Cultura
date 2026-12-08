@@ -22,6 +22,12 @@ const nextConfig: NextConfig = {
         hostname: 'cdn.sanity.io',
       },
     ],
+    // Imagens do Sanity são otimizadas pelo CDN do Sanity (ver sanity-loader.ts),
+    // evitando a Image Optimization da Vercel (limite de Cache Writes no Hobby).
+    loader: 'custom',
+    loaderFile: './sanity-loader.ts',
+    // Teto de 1920px: nenhuma imagem do site precisa de mais que isso.
+    deviceSizes: [640, 828, 1200, 1920],
   },
   async headers() {
     return [

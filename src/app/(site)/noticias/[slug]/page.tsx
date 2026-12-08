@@ -8,6 +8,7 @@ import type { Metadata } from 'next';
 // Imports do Sanity
 import { client } from '@/sanity/lib/client';
 import { urlFor } from '@/sanity/lib/image';
+import type { SanityImageObject } from '@sanity/image-url/lib/types/types';
 import { PortableText } from '@portabletext/react';
 
 // --- FUNÇÃO PARA BUSCAR NO SANITY ---
@@ -131,6 +132,8 @@ export default async function NoticiaPage({ params }: { params: Promise<{ slug: 
                   width={1200}
                   height={800}
                   priority
+                  // Container max-w-6xl (1152px) menos padding lg:px-12 → ~1056px.
+                  sizes="(max-width: 1152px) 100vw, 1056px"
                   // 4. object-contain: Mostra a foto inteira (Zé Rafael inteiro) sem cortar,
                   // mas respeitando a altura máxima de 600px.
                   className="w-auto h-auto max-h-[600px] object-contain"
@@ -173,9 +176,12 @@ export default async function NoticiaPage({ params }: { params: Promise<{ slug: 
               value={post.content}
               components={{
                 types: {
-                  image: ({ value }: any) => (
+                  image: ({ value }: { value: SanityImageObject & { alt?: string } }) => (
                     <img
-                      src={urlFor(value).url()}
+                      // <img> comum (fora do next/image): limita a largura direto no
+                      // CDN do Sanity em vez de baixar o PNG original de vários MB.
+                      src={urlFor(value).width(1200).fit('max').auto('format').url()}
+                      loading="lazy"
                       alt={value.alt}
                       className="w-full h-auto rounded-xl my-8 shadow-md"
                     />
