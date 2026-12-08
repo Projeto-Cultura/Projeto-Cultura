@@ -34,7 +34,8 @@ export default function CardNoticia({ id, slug, titulo, descricao, imagem, cover
             src={imagemExibida}
             alt={titulo}
             fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 20vw"
+            // Grid: 1 coluna < md (768px), 3 colunas em md, 5 colunas a partir de lg (1024px).
+            sizes="(max-width: 767px) 100vw, (max-width: 1023px) 33vw, 20vw"
             className="object-cover"
           />
         </div>

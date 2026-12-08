@@ -34,10 +34,11 @@ export default async function Home() {
           <div className="flex flex-col lg:flex-row gap-6 items-center">
             {/* Certifique-se que a imagem existe na pasta public ou troque o src */}
             <Image
-              src="/equipe.jpg"
+              src="/equipe.webp"
               alt="Equipe Cultura Esportiva"
               width={320}
               height={240}
+              sizes="(max-width: 1023px) 100vw, 320px"
               className="rounded-lg w-full lg:w-80 object-cover"
             />
             <div className="flex-1">
